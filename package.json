@@ -4,7 +4,14 @@
   "private": true,
   "description": "Catálogo digital DISMARDA con imágenes de productos guardadas en disco persistente",
   "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18.17" },
-  "dependencies": { "sharp": "^0.33.5" }
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "sharp": "^0.33.5"
+  }
 }

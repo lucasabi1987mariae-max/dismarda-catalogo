@@ -55,8 +55,10 @@ async function saveMap() {
 
 async function rebuildMap() { // si images.json falta o se dañó, se reconstruye desde los archivos
   const out = {}, newest = {};
-  for (const f of await fsp.readdir(IMG_DIR)) {
-    const m = FILE_RE.exec(f); if (!m) continue;
+  let files = [];
+try { files = await fsp.readdir(IMG_DIR); } catch (_) {}
+for (const f of files) {
+  const m = FILE_RE.exec(f); if (!m) continue;
     const t = (await fsp.stat(path.join(IMG_DIR, f))).mtimeMs;
     if (!(m[1] in newest) || t > newest[m[1]]) { newest[m[1]] = t; out[m[1]] = f; }
   }

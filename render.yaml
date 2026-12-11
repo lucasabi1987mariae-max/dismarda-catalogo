@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: dismarda-catalogo
+    runtime: node
+    plan: starter            # los discos persistentes requieren un plan de pago
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: ADMIN_KEY
+        sync: false          # se carga a mano en el panel de Render
+      - key: DATA_DIR
+        value: /var/data     # debe coincidir con mountPath
+    disk:
+      name: dismarda-data
+      mountPath: /var/data
+      sizeGB: 1

@@ -64,7 +64,7 @@ async function rebuildMap() { // si images.json falta o se dañó, se reconstruy
 }
 
 async function loadMap() {
-  await fsp.mkdir(IMG_DIR, { recursive: true });
+try { await fsp.mkdir(IMG_DIR, { recursive: true }); } catch (_) {}
   try {
     const m = JSON.parse(await fsp.readFile(MAP_FILE, 'utf8'));
     if (!m || typeof m !== 'object' || Array.isArray(m)) throw new Error('formato');
